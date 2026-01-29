@@ -33,36 +33,50 @@ L2.place (x=0, y= 210)
 
 
 #FUNCTIONS  -------------------------------------------------------------------------------------------------  
-    
+
+def export_sample_list (sample_list):
+    with open ('sample_in/sample_list.txt', 'w') as f:
+        nb = 0
+        for file in sample_list :
+            f.write (sample_list[nb]+ '\n')
+            nb += 1
+
 def main_function ():
+    sample_list = []
     
     #os.rename('sample_in/rename_me.txt','sample_in/im_renamed.txt')
     document_path_input = 'sample_in'
     document_path_output = 'sample_out'
-    nb = 1
     new_name = 00
     
     for file in os.listdir(document_path_input):
         
         
-        if new_name < 10 and new_name <100:
+        if new_name < 10 and new_name <100 and file != 'sample_list.txt':
             new_name = str(new_name)
             
             os.rename (document_path_input+'/'+file, document_path_output+'/'+'0'+str(new_name)+'.WAV')
     
             new_name = int(new_name)
             new_name += 1
+            
+            sample_list.append(file)
 
             
-        elif new_name >= 10 and new_name <100:
+        elif new_name >= 10 and new_name <100 and file != 'sample_list.txt':
             new_name = str(new_name)
             
             os.rename (document_path_input+'/'+file, document_path_output+'/'+str(new_name)+'.WAV')
     
             new_name = int(new_name)
             new_name += 1
+            
+            sample_list.append(file)
 
+    
+    export_sample_list (sample_list)
     print ('---COMPLETE---')
+    print (sample_list)
 
 #MAIN BUTTON -------------------------------------------------------------------------------------------------
 B = Button(SCREEN, text = "RENAME SAMPLES", command = main_function, fg="white", bg= RED )
